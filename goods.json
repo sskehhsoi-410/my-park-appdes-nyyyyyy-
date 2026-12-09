@@ -1,0 +1,26 @@
+[
+  {
+    "id": "g1",
+    "park": "land",
+    "name": "カチューシャ（定番リボン）",
+    "price": 2200,
+    "period": "定番",
+    "stock": "在庫あり",
+    "area": "ワールドバザール",
+    "shop": "グランドエンポーリアム",
+    "img": "https://placehold.co/320x220/fff0f2/d62839?text=Goods",
+    "url": "https://www.tokyodisneyresort.jp/tdl/goods.html"
+  },
+  {
+    "id": "g2",
+    "park": "sea",
+    "name": "ぬいぐるみバッジ",
+    "price": 2600,
+    "period": "新商品",
+    "stock": "残りわずか",
+    "area": "アメリカンウォーターフロント",
+    "shop": "マクダックス・デパートメントストア",
+    "img": "https://placehold.co/320x220/eef8fd/0077b6?text=Badge",
+    "url": "https://www.tokyodisneyresort.jp/tds/goods.html"
+  }
+]

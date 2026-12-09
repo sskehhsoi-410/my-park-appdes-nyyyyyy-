@@ -1,0 +1,95 @@
+[
+  {
+    "id": "f1",
+    "park": "land",
+    "name": "チョコレートチュロス",
+    "price": 600,
+    "category": "軽食",
+    "period": "期間限定",
+    "areasSummary": "アドベンチャーランド ほか / 3店舗",
+    "startDate": "2026-11-01",
+    "endDate": "2026-12-25",
+    "img": "https://placehold.co/320x220/fff0f2/d62839?text=Churro",
+    "url": "https://www.tokyodisneyresort.jp/tdl/food.html",
+    "shops": [
+      {
+        "area": "アドベンチャーランド",
+        "name": "パークサイドワゴン",
+        "open": "09:15",
+        "close": "20:30",
+        "services": ["スタンバイ"],
+        "souvenir": false
+      },
+      {
+        "area": "ウエスタンランド",
+        "name": "ペコスビル・カフェ",
+        "open": "09:00",
+        "close": "20:30",
+        "services": ["MO", "スタンバイ"],
+        "souvenir": true
+      },
+      {
+        "area": "ファンタジーランド",
+        "name": "ラ・タベルヌ・ド・ガストン",
+        "open": "09:00",
+        "close": "20:00",
+        "services": ["MO", "スタンバイ"],
+        "souvenir": true
+      }
+    ]
+  },
+  {
+    "id": "f2",
+    "park": "land",
+    "name": "リトルグリーンまん",
+    "price": 550,
+    "category": "軽食",
+    "period": "定番",
+    "areasSummary": "トゥモローランド / 2店舗",
+    "startDate": "2020-01-01",
+    "endDate": "2099-12-31",
+    "img": "https://placehold.co/320x220/fff0f2/d62839?text=LittleGreen",
+    "url": "https://www.tokyodisneyresort.jp/tdl/food.html",
+    "shops": [
+      {
+        "area": "トゥモローランド",
+        "name": "ソフトランディング",
+        "open": "",
+        "close": "",
+        "services": ["スタンバイ"],
+        "souvenir": false
+      },
+      {
+        "area": "トゥモローランド",
+        "name": "プラズマ・レイズ・ダイナー",
+        "open": "09:00",
+        "close": "20:30",
+        "services": ["MO", "スタンバイ"],
+        "souvenir": true
+      }
+    ]
+  },
+  {
+    "id": "f3",
+    "park": "sea",
+    "name": "うきわまん（エビ）",
+    "price": 750,
+    "category": "軽食",
+    "period": "定番",
+    "areasSummary": "ポートディスカバリー / 1店舗",
+    "startDate": "2020-01-01",
+    "endDate": "2099-12-31",
+    "img": "https://placehold.co/320x220/eef8fd/0077b6?text=UkiwaMan",
+    "url": "https://www.tokyodisneyresort.jp/tds/food.html",
+    "shops": [
+      {
+        "area": "ポートディスカバリー",
+        "name": "シーサイドスナック",
+        "open": "09:30",
+        "close": "19:30",
+        "services": ["スタンバイ"],
+        "souvenir": false
+      }
+    ]
+  }
+]
