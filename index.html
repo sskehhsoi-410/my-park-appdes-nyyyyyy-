@@ -119,11 +119,6 @@
       align-items: center;
       justify-content: space-between;
     }
-    h3 {
-      margin: 14px 0 8px;
-      font-size: 14px;
-      color: var(--muted);
-    }
 
     .form-grid {
       display: grid;
@@ -141,6 +136,7 @@
       border: 1px solid #d1d5db;
       border-radius: 9px;
       background: #fff;
+      color: var(--text);
     }
     button.btn {
       border: none;
@@ -178,8 +174,8 @@
       white-space: nowrap;
     }
     .item-main { flex: 1; min-width: 0; }
-    .item-title { font-weight: 700; font-size: 14px; }
-    .item-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .item-title { font-weight: 700; font-size: 14px; line-height: 1.4; }
+    .item-sub { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
     .del-btn {
       background: none;
       border: none;
@@ -204,13 +200,39 @@
     .done-text { text-decoration: line-through; color: var(--muted); }
 
     /* フィルター・商品カード */
+    .filter-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
     .filters {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 12px;
     }
     .filters .full { grid-column: 1 / -1; }
+    .filter-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .result-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .result-bar strong {
+      color: var(--primary);
+      font-size: 16px;
+    }
     .product-card {
       display: flex;
       gap: 12px;
@@ -219,10 +241,11 @@
       border-radius: 14px;
       padding: 12px;
       margin-bottom: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
     }
     .product-thumb {
-      width: 78px;
-      height: 78px;
+      width: 82px;
+      height: 82px;
       border-radius: 10px;
       object-fit: cover;
       background: #f3f4f6;
@@ -233,7 +256,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 4px;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
     .tag {
       font-size: 11px;
@@ -247,6 +270,32 @@
       background: var(--primary-soft);
       color: var(--primary);
     }
+    .tag.area {
+      background: #eef2ff;
+      color: #3730a3;
+    }
+    .price-text {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 14px;
+      margin-top: 3px;
+    }
+    .shop-box {
+      background: #f9fafb;
+      border-radius: 8px;
+      padding: 6px 8px;
+      margin-top: 6px;
+      font-size: 12px;
+    }
+    .shop-name {
+      font-weight: 700;
+      color: var(--text);
+    }
+    .shop-hours {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 2px;
+    }
     .product-actions {
       display: flex;
       flex-wrap: wrap;
@@ -259,6 +308,9 @@
       color: var(--primary);
       text-decoration: none;
       font-weight: 700;
+      padding: 4px 6px;
+      border-radius: 6px;
+      background: var(--primary-soft);
     }
     .fav-btn {
       background: #fff;
@@ -275,7 +327,7 @@
       font-weight: 700;
     }
 
-    /* 下部固定タブ（ご指定の4つ） */
+    /* 下部固定タブ */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -368,33 +420,66 @@
     <section id="page-food" class="page">
       <div class="card">
         <h2>🍔 フード検索</h2>
-        <div class="filters">
-          <div class="full">
-            <label style="font-size:12px;color:var(--muted);">来園日（販売期間チェック用）</label>
-            <input type="date" id="visitDate" onchange="renderFoods()" />
+        <div class="filter-box">
+          <div class="filters">
+            <div>
+              <label class="filter-label">来園日</label>
+              <input type="date" id="visitDate" onchange="renderFoods()" />
+            </div>
+            <div>
+              <label class="filter-label">キーワード</label>
+              <input type="text" id="foodKeyword" placeholder="メニュー・店舗名" oninput="renderFoods()" />
+            </div>
+            <div>
+              <label class="filter-label">エリア</label>
+              <select id="foodArea" onchange="onAreaChange()">
+                <option value="all">全エリア</option>
+              </select>
+            </div>
+            <div>
+              <label class="filter-label">店舗</label>
+              <select id="foodShop" onchange="renderFoods()">
+                <option value="all">全店舗</option>
+              </select>
+            </div>
+            <div>
+              <label class="filter-label">販売区分</label>
+              <select id="foodPeriod" onchange="renderFoods()">
+                <option value="all">すべて</option>
+                <option value="定番">定番</option>
+                <option value="季節・限定">季節・限定</option>
+                <option value="新商品">新商品</option>
+                <option value="販売予定">販売予定</option>
+              </select>
+            </div>
+            <div>
+              <label class="filter-label">注文方法</label>
+              <select id="foodOrder" onchange="renderFoods()">
+                <option value="all">すべて</option>
+                <option value="MO">MO（モバイルオーダー）</option>
+                <option value="PS">PS（プライオリティ）</option>
+                <option value="通常">通常・スタンバイ</option>
+              </select>
+            </div>
+            <div class="full">
+              <label class="filter-label">食べ物ジャンル</label>
+              <select id="foodGenre" onchange="renderFoods()">
+                <option value="all">すべて（食べ歩き・ごはん・麺・ドリンク等）</option>
+                <option value="食べ歩き">食べ歩き</option>
+                <option value="ごはん">ごはん</option>
+                <option value="麺">麺</option>
+                <option value="スイーツ">スイーツ</option>
+                <option value="ドリンク">ドリンク</option>
+              </select>
+            </div>
           </div>
-          <input type="text" class="full" id="foodKeyword" placeholder="メニュー名・店舗名で検索" oninput="renderFoods()" />
-          <select id="foodPeriod" onchange="renderFoods()">
-            <option value="all">区分：すべて</option>
-            <option value="定番">定番</option>
-            <option value="季節・限定">季節・限定</option>
-            <option value="新商品">新商品</option>
-            <option value="販売予定">販売予定</option>
-          </select>
-          <select id="foodOrder" onchange="renderFoods()">
-            <option value="all">注文：すべて</option>
-            <option value="MO">MO（モバイルオーダー）</option>
-            <option value="PS">PS（プライオリティ）</option>
-            <option value="通常">通常・スタンバイ</option>
-          </select>
-          <select class="full" id="foodGenre" onchange="renderFoods()">
-            <option value="all">ジャンル：すべて</option>
-            <option value="食べ歩き">食べ歩き</option>
-            <option value="ごはん">ごはん</option>
-            <option value="麺">麺</option>
-            <option value="ドリンク">ドリンク</option>
-          </select>
         </div>
+
+        <div class="result-bar">
+          <span>該当メニュー: <strong id="foodCount">0</strong> 件</span>
+          <button type="button" class="btn small secondary" onclick="resetFoodFilters()">条件リセット</button>
+        </div>
+
         <div id="foodResults"></div>
       </div>
     </section>
@@ -403,20 +488,31 @@
     <section id="page-goods" class="page">
       <div class="card">
         <h2>🛍️ グッズ検索</h2>
-        <div class="filters">
-          <input type="text" class="full" id="goodsKeyword" placeholder="グッズ名・店舗名で検索" oninput="renderGoods()" />
-          <select id="goodsPeriod" onchange="renderGoods()">
-            <option value="all">区分：すべて</option>
-            <option value="新商品">新商品</option>
-            <option value="季節・限定">季節・限定</option>
-            <option value="定番">定番</option>
-          </select>
-          <select id="goodsStock" onchange="renderGoods()">
-            <option value="all">在庫：すべて</option>
-            <option value="在庫あり">在庫あり</option>
-            <option value="残りわずか">残りわずか</option>
-            <option value="品切れ">品切れ</option>
-          </select>
+        <div class="filter-box">
+          <div class="filters">
+            <div class="full">
+              <label class="filter-label">キーワード</label>
+              <input type="text" id="goodsKeyword" placeholder="グッズ名・店舗名で検索" oninput="renderGoods()" />
+            </div>
+            <div>
+              <label class="filter-label">区分</label>
+              <select id="goodsPeriod" onchange="renderGoods()">
+                <option value="all">すべて</option>
+                <option value="新商品">新商品</option>
+                <option value="季節・限定">季節・限定</option>
+                <option value="定番">定番</option>
+              </select>
+            </div>
+            <div>
+              <label class="filter-label">在庫状況</label>
+              <select id="goodsStock" onchange="renderGoods()">
+                <option value="all">すべて</option>
+                <option value="在庫あり">在庫あり</option>
+                <option value="残りわずか">残りわずか</option>
+                <option value="品切れ">品切れ</option>
+              </select>
+            </div>
+          </div>
         </div>
         <div id="goodsResults"></div>
       </div>
@@ -441,38 +537,85 @@
   </nav>
 
   <script>
-    // サンプルデータ（自分好みに書き換えて使えます）
+    // パークごとのエリア定義
+    const PARK_AREAS = {
+      land: [
+        'ワールドバザール',
+        'アドベンチャーランド',
+        'ウエスタンランド',
+        'クリッターカントリー',
+        'ファンタジーランド',
+        'トゥーンタウン',
+        'トゥモローランド'
+      ],
+      sea: [
+        'メディテレーニアンハーバー',
+        'アメリカンウォーターフロント',
+        'ポートディスカバリー',
+        'ロストリバーデルタ',
+        'アラビアンコースト',
+        'マーメイドラグーン',
+        'ミステリアスアイランド',
+        'ファンタジースプリングス'
+      ]
+    };
+
+    // サンプルフードデータ（エリア・店舗・営業時間・販売期間つき）
     const SAMPLE_FOODS = [
       {
-        id: 'f1', park: 'land', name: 'チュロス（シナモン）', price: 500,
+        id: 'f1', park: 'land', area: 'トゥモローランド', shop: 'トゥモローランド・テラス',
+        name: 'ミッキーチュロス（シナモン）', price: 500,
         period: '定番', order: '通常', genre: '食べ歩き',
-        shop: 'トゥモローランド・テラス', hours: '09:00〜20:30',
-        startDate: '2020-01-01', endDate: '2099-12-31',
+        hours: '09:00〜20:30', startDate: '2020-01-01', endDate: '2099-12-31',
         img: 'https://placehold.co/160x160/fff0f2/d62839?text=Churro',
         url: 'https://www.tokyodisneyresort.jp/tdl/food.html'
       },
       {
-        id: 'f2', park: 'land', name: 'スペシャルセット', price: 1480,
+        id: 'f2', park: 'land', area: 'トゥモローランド', shop: 'プラズマ・レイズ・ダイナー',
+        name: 'スペシャルセット（牛カルビクッパ）', price: 1480,
         period: '季節・限定', order: 'MO', genre: 'ごはん',
-        shop: 'プラズマ・レイズ・ダイナー', hours: '09:00〜20:00',
-        startDate: '2026-11-01', endDate: '2027-03-31',
-        img: 'https://placehold.co/160x160/fff0f2/d62839?text=Food',
+        hours: '09:00〜20:30', startDate: '2026-11-01', endDate: '2027-03-31',
+        img: 'https://placehold.co/160x160/fff0f2/d62839?text=Set',
         url: 'https://www.tokyodisneyresort.jp/tdl/food.html'
       },
       {
-        id: 'f3', park: 'sea', name: 'うきわまん', price: 750,
+        id: 'f3', park: 'land', area: 'アドベンチャーランド', shop: 'チャイナボイジャー',
+        name: 'ブラックペッパーポーク麺', price: 1300,
+        period: '定番', order: '通常', genre: '麺',
+        hours: '10:00〜19:30', startDate: '2020-01-01', endDate: '2099-12-31',
+        img: 'https://placehold.co/160x160/fff0f2/d62839?text=Ramen',
+        url: 'https://www.tokyodisneyresort.jp/tdl/food.html'
+      },
+      {
+        id: 'f4', park: 'land', area: 'ワールドバザール', shop: 'れすとらん北齋',
+        name: '海鮮ちらし丼', price: 3300,
+        period: '定番', order: 'PS', genre: 'ごはん',
+        hours: '10:30〜20:00', startDate: '2020-01-01', endDate: '2099-12-31',
+        img: 'https://placehold.co/160x160/fff0f2/d62839?text=Hokusai',
+        url: 'https://www.tokyodisneyresort.jp/tdl/food.html'
+      },
+      {
+        id: 'f5', park: 'sea', area: 'ポートディスカバリー', shop: 'シーサイドスナック',
+        name: 'うきわまん（エビ）', price: 750,
         period: '定番', order: '通常', genre: '食べ歩き',
-        shop: 'シーサイドスナック', hours: '09:30〜19:30',
-        startDate: '2020-01-01', endDate: '2099-12-31',
+        hours: '09:30〜19:30', startDate: '2020-01-01', endDate: '2099-12-31',
         img: 'https://placehold.co/160x160/eef8fd/0077b6?text=Ukiwa',
         url: 'https://www.tokyodisneyresort.jp/tds/food.html'
       },
       {
-        id: 'f4', park: 'sea', name: 'スペシャルドリンク', price: 700,
+        id: 'f6', park: 'sea', area: 'アメリカンウォーターフロント', shop: 'ドックサイドダイナー',
+        name: 'スペシャルドリンク（ベリー＆シトラス）', price: 700,
         period: '新商品', order: 'MO', genre: 'ドリンク',
-        shop: 'ドックサイドダイナー', hours: '10:00〜19:00',
-        startDate: '2026-12-01', endDate: '2027-04-30',
+        hours: '10:00〜19:00', startDate: '2026-12-01', endDate: '2027-04-30',
         img: 'https://placehold.co/160x160/eef8fd/0077b6?text=Drink',
+        url: 'https://www.tokyodisneyresort.jp/tds/food.html'
+      },
+      {
+        id: 'f7', park: 'sea', area: 'ファンタジースプリングス', shop: 'アレンデール・ロイヤルバンケット',
+        name: 'アレンデールロイヤルセット（ビーフ）', price: 3500,
+        period: '定番', order: 'MO', genre: 'ごはん',
+        hours: '09:30〜20:30', startDate: '2024-06-06', endDate: '2099-12-31',
+        img: 'https://placehold.co/160x160/eef8fd/0077b6?text=Royal',
         url: 'https://www.tokyodisneyresort.jp/tds/food.html'
       }
     ];
@@ -504,7 +647,7 @@
         },
         schedules: { land: [], sea: [] },
         buyItems: { land: [], sea: [] },
-        favorites: [] // { type: 'food'|'goods', id }
+        favorites: []
       };
     }
 
@@ -528,7 +671,44 @@
       document.getElementById('btnSea').classList.toggle('active', park === 'sea');
       document.getElementById('metaThemeColor').setAttribute('content', park === 'sea' ? '#0077b6' : '#d62839');
       saveState();
+      populateAreaSelect();
+      populateShopSelect();
       renderAll();
+    }
+
+    function populateAreaSelect() {
+      const areaSelect = document.getElementById('foodArea');
+      const areas = PARK_AREAS[state.park] || [];
+      areaSelect.innerHTML = '<option value="all">全エリア</option>' +
+        areas.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
+    }
+
+    function populateShopSelect() {
+      const selectedArea = document.getElementById('foodArea').value;
+      const shopSelect = document.getElementById('foodShop');
+      const shops = [...new Set(
+        SAMPLE_FOODS
+          .filter(f => f.park === state.park && (selectedArea === 'all' || f.area === selectedArea))
+          .map(f => f.shop)
+      )];
+      shopSelect.innerHTML = '<option value="all">全店舗</option>' +
+        shops.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+    }
+
+    function onAreaChange() {
+      populateShopSelect();
+      renderFoods();
+    }
+
+    function resetFoodFilters() {
+      document.getElementById('foodKeyword').value = '';
+      document.getElementById('foodArea').value = 'all';
+      populateShopSelect();
+      document.getElementById('foodShop').value = 'all';
+      document.getElementById('foodPeriod').value = 'all';
+      document.getElementById('foodOrder').value = 'all';
+      document.getElementById('foodGenre').value = 'all';
+      renderFoods();
     }
 
     function saveParkMeta() {
@@ -542,289 +722,4 @@
 
     function renderParkMeta() {
       const m = state.meta[state.park] || { open: '', close: '', closed: '' };
-      document.getElementById('openTime').value = m.open || '';
-      document.getElementById('closeTime').value = m.close || '';
-      document.getElementById('closedInfo').value = m.closed || '';
-    }
-
-    function switchTab(tab) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('page-' + tab).classList.add('active');
-      document.querySelector(`.nav-btn[data-tab="${tab}"]`).classList.add('active');
-      if (tab === 'fav') renderFavorites();
-    }
-
-    function addSchedule() {
-      const time = document.getElementById('schedTime').value.trim();
-      const type = document.getElementById('schedType').value;
-      const title = document.getElementById('schedTitle').value.trim();
-      const place = document.getElementById('schedPlace').value.trim();
-      if (!title) return alert('予定名を入力してください');
-
-      state.schedules[state.park].push({
-        id: Date.now().toString(),
-        time: time || '--:--',
-        type,
-        title,
-        place
-      });
-      state.schedules[state.park].sort((a, b) => a.time.localeCompare(b.time));
-      document.getElementById('schedTime').value = '';
-      document.getElementById('schedTitle').value = '';
-      document.getElementById('schedPlace').value = '';
-      saveState();
-      renderSchedule();
-    }
-
-    function deleteSchedule(id) {
-      state.schedules[state.park] = state.schedules[state.park].filter(x => x.id !== id);
-      saveState();
-      renderSchedule();
-    }
-
-    function renderSchedule() {
-      const list = state.schedules[state.park] || [];
-      const el = document.getElementById('scheduleList');
-      if (!list.length) {
-        el.innerHTML = '<p style="font-size:13px;color:var(--muted);">まだ予定がありません。上のフォームから追加できます。</p>';
-        return;
-      }
-      el.innerHTML = list.map(item => `
-        <div class="list-item">
-          <span class="time-badge">${escapeHtml(item.time)}</span>
-          <div class="item-main">
-            <div class="item-title">[${escapeHtml(item.type)}] ${escapeHtml(item.title)}</div>
-            ${item.place ? `<div class="item-sub">${escapeHtml(item.place)}</div>` : ''}
-          </div>
-          <button type="button" class="del-btn" onclick="deleteSchedule('${item.id}')">×</button>
-        </div>
-      `).join('');
-    }
-
-    function addBuyItem(presetName = '', presetPrice = '', presetNote = '') {
-      const nameEl = document.getElementById('buyName');
-      const priceEl = document.getElementById('buyPrice');
-      const timeEl = document.getElementById('buyTime');
-
-      const name = presetName || nameEl.value.trim();
-      const price = Number(presetPrice !== '' ? presetPrice : priceEl.value) || 0;
-      const note = presetNote || timeEl.value.trim();
-      if (!name) return alert('項目名を入力してください');
-
-      state.buyItems[state.park].push({
-        id: Date.now().toString() + Math.random().toString(36).slice(2, 5),
-        name,
-        price,
-        note,
-        done: false
-      });
-      if (!presetName) {
-        nameEl.value = '';
-        priceEl.value = '';
-        timeEl.value = '';
-      }
-      saveState();
-      renderBuyList();
-    }
-
-    function toggleBuyDone(id) {
-      const target = (state.buyItems[state.park] || []).find(x => x.id === id);
-      if (target) target.done = !target.done;
-      saveState();
-      renderBuyList();
-    }
-
-    function deleteBuyItem(id) {
-      state.buyItems[state.park] = (state.buyItems[state.park] || []).filter(x => x.id !== id);
-      saveState();
-      renderBuyList();
-    }
-
-    function renderBuyList() {
-      const list = state.buyItems[state.park] || [];
-      const allSum = list.reduce((acc, x) => acc + (Number(x.price) || 0), 0);
-      const checkedSum = list.filter(x => x.done).reduce((acc, x) => acc + (Number(x.price) || 0), 0);
-      document.getElementById('allTotal').textContent = '¥' + allSum.toLocaleString();
-      document.getElementById('checkedTotal').textContent = '¥' + checkedSum.toLocaleString();
-
-      const el = document.getElementById('buyList');
-      if (!list.length) {
-        el.innerHTML = '<p style="font-size:13px;color:var(--muted);">予算・購入リストはまだありません。</p>';
-        return;
-      }
-      el.innerHTML = list.map(item => `
-        <div class="list-item">
-          <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleBuyDone('${item.id}')" />
-          <div class="item-main ${item.done ? 'done-text' : ''}">
-            <div class="item-title">${escapeHtml(item.name)} — ¥${Number(item.price).toLocaleString()}</div>
-            ${item.note ? `<div class="item-sub">${escapeHtml(item.note)}</div>` : ''}
-          </div>
-          <button type="button" class="del-btn" onclick="deleteBuyItem('${item.id}')">×</button>
-        </div>
-      `).join('');
-    }
-
-    function isFav(type, id) {
-      return state.favorites.some(f => f.type === type && f.id === id);
-    }
-
-    function toggleFav(type, id) {
-      if (isFav(type, id)) {
-        state.favorites = state.favorites.filter(f => !(f.type === type && f.id === id));
-      } else {
-        state.favorites.push({ type, id });
-      }
-      saveState();
-      renderFoods();
-      renderGoods();
-      renderFavorites();
-    }
-
-    function renderFoods() {
-      const kw = document.getElementById('foodKeyword').value.trim().toLowerCase();
-      const period = document.getElementById('foodPeriod').value;
-      const order = document.getElementById('foodOrder').value;
-      const genre = document.getElementById('foodGenre').value;
-      const dateVal = document.getElementById('visitDate').value;
-
-      const list = SAMPLE_FOODS.filter(item => {
-        if (item.park !== state.park) return false;
-        if (period !== 'all' && item.period !== period) return false;
-        if (order !== 'all' && item.order !== order) return false;
-        if (genre !== 'all' && item.genre !== genre) return false;
-        if (dateVal && (dateVal < item.startDate || dateVal > item.endDate)) return false;
-        if (kw && !(`${item.name} ${item.shop}`.toLowerCase().includes(kw))) return false;
-        return true;
-      });
-
-      const el = document.getElementById('foodResults');
-      if (!list.length) {
-        el.innerHTML = '<p style="font-size:13px;color:var(--muted);">条件に合うフードが見つかりませんでした。</p>';
-        return;
-      }
-      el.innerHTML = list.map(item => {
-        const fav = isFav('food', item.id);
-        return `
-          <div class="product-card">
-            <img class="product-thumb" src="${item.img}" alt="${escapeHtml(item.name)}" />
-            <div class="product-body">
-              <div class="tags">
-                <span class="tag accent">${escapeHtml(item.period)}</span>
-                <span class="tag">${escapeHtml(item.order)}</span>
-                <span class="tag">${escapeHtml(item.genre)}</span>
-              </div>
-              <div class="item-title">${escapeHtml(item.name)}（¥${item.price.toLocaleString()}）</div>
-              <div class="item-sub">${escapeHtml(item.shop)} / 営業時間: ${escapeHtml(item.hours)}</div>
-              <div class="product-actions">
-                <button type="button" class="fav-btn ${fav ? 'active' : ''}" onclick="toggleFav('food', '${item.id}')">${fav ? '♥ お気に入り済' : '♡ お気に入り'}</button>
-                <a class="link-btn" href="${item.url}" target="_blank" rel="noopener">公式サイトへ →</a>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderGoods() {
-      const kw = document.getElementById('goodsKeyword').value.trim().toLowerCase();
-      const period = document.getElementById('goodsPeriod').value;
-      const stock = document.getElementById('goodsStock').value;
-
-      const list = SAMPLE_GOODS.filter(item => {
-        if (item.park !== state.park) return false;
-        if (period !== 'all' && item.period !== period) return false;
-        if (stock !== 'all' && item.stock !== stock) return false;
-        if (kw && !(`${item.name} ${item.shop}`.toLowerCase().includes(kw))) return false;
-        return true;
-      });
-
-      const el = document.getElementById('goodsResults');
-      if (!list.length) {
-        el.innerHTML = '<p style="font-size:13px;color:var(--muted);">条件に合うグッズが見つかりませんでした。</p>';
-        return;
-      }
-      el.innerHTML = list.map(item => {
-        const fav = isFav('goods', item.id);
-        return `
-          <div class="product-card">
-            <img class="product-thumb" src="${item.img}" alt="${escapeHtml(item.name)}" />
-            <div class="product-body">
-              <div class="tags">
-                <span class="tag accent">${escapeHtml(item.period)}</span>
-                <span class="tag">${escapeHtml(item.stock)}</span>
-              </div>
-              <div class="item-title">${escapeHtml(item.name)}（¥${item.price.toLocaleString()}）</div>
-              <div class="item-sub">販売店舗: ${escapeHtml(item.shop)}</div>
-              <div class="product-actions">
-                <button type="button" class="fav-btn ${fav ? 'active' : ''}" onclick="toggleFav('goods', '${item.id}')">${fav ? '♥ お気に入り済' : '♡ お気に入り'}</button>
-                <a class="link-btn" href="${item.url}" target="_blank" rel="noopener">公式サイトへ →</a>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderFavorites() {
-      const el = document.getElementById('favList');
-      const items = state.favorites.map(f => {
-        if (f.type === 'food') {
-          const found = SAMPLE_FOODS.find(x => x.id === f.id);
-          return found ? { ...found, kindLabel: 'フード', type: 'food' } : null;
-        }
-        const found = SAMPLE_GOODS.find(x => x.id === f.id);
-        return found ? { ...found, kindLabel: 'グッズ', type: 'goods' } : null;
-      }).filter(Boolean);
-
-      if (!items.length) {
-        el.innerHTML = '<p style="font-size:13px;color:var(--muted);">お気に入りはまだありません。フードやグッズの「♡ お気に入り」を押すとここに追加されます。</p>';
-        return;
-      }
-
-      el.innerHTML = items.map(item => `
-        <div class="list-item">
-          <div class="item-main">
-            <div class="item-title">[${item.kindLabel}] ${escapeHtml(item.name)} — ¥${item.price.toLocaleString()}</div>
-            <div class="item-sub">${escapeHtml(item.shop)}</div>
-            <div class="product-actions">
-              <button type="button" class="btn small secondary" onclick="addBuyItemToCurrentPark('${escapeJs(item.name)}', ${item.price}, '${escapeJs(item.shop)}')">＋ 予算リストへ</button>
-              <a class="link-btn" href="${item.url}" target="_blank" rel="noopener">公式サイトへ →</a>
-            </div>
-          </div>
-          <button type="button" class="del-btn" onclick="toggleFav('${item.type}', '${item.id}')">×</button>
-        </div>
-      `).join('');
-    }
-
-    function addBuyItemToCurrentPark(name, price, note) {
-      addBuyItem(name, price, note);
-      switchTab('schedule');
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[s]));
-    }
-
-    function escapeJs(str) {
-      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-    }
-
-    function renderAll() {
-      renderParkMeta();
-      renderSchedule();
-      renderBuyList();
-      renderFoods();
-      renderGoods();
-      renderFavorites();
-    }
-
-    // 初期日付を今日に設定
-    const todayStr = new Date().toISOString().slice(0, 10);
-    document.getElementById('visitDate').value = todayStr;
-    setPark(state.park);
-  </script>
-</body>
-</html>
+      document.get
